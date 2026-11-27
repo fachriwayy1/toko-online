@@ -4,11 +4,13 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\CatalogController;
 
 
-Route::get('/', function () {
-    return view('welcome');
-});
+
+Route::get('/', [CatalogController::class, 'index'])->name('catalog.index');
+Route::get('/produk/{product}', [CatalogController::class, 'show'])->name('catalog.show');
+
 
 
 Route::get('/dashboard', function () {
