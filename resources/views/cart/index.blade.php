@@ -83,10 +83,17 @@
                         <p class="text-xs text-red-600 mt-1">Perbaiki item bermasalah sebelum checkout.</p>
                     @endif
                 </div>
-                <button type="button" disabled
-                        class="px-5 py-2 rounded-md bg-gray-300 text-gray-500 cursor-not-allowed">
-                    Checkout (segera hadir)
-                </button>
+                @if ($hasProblem)
+                    <button type="button" disabled
+                            class="px-5 py-2 rounded-md bg-gray-300 text-gray-500 cursor-not-allowed">
+                        Checkout
+                    </button>
+                @else
+                    <a href="{{ route('checkout.create') }}"
+                        class="px-5 py-2 rounded-md bg-indigo-600 text-white hover:bg-indigo-500">
+                        Lanjut ke Checkout
+                    </a>
+                @endif
             </div>
         @endif
     </div>

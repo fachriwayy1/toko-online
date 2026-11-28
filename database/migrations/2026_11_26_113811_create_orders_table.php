@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('order_code')->unique();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-            $table->decimal('total_price', 12, 2);
+            $table->decimal('total', 12, 2);
             $table->text('shipping_address');
             $table->string('status')->default('pending');
             $table->string('snap_token')->nullable();
