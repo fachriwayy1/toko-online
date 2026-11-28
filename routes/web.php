@@ -8,6 +8,7 @@ use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\PaymentController;
 
 
 
@@ -23,6 +24,8 @@ Route::middleware(['auth', 'role:pelanggan'])->group(function () {
     Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
     Route::get('/pesanan', [OrderController::class, 'index'])->name('orders.index');
     Route::get('/pesanan/{order}', [OrderController::class, 'show'])->name('orders.show');
+    Route::post('/pesanan/{order}/bayar', [PaymentController::class, 'token'])->name('orders.pay');
+    Route::post('/pesanan/{order}/cek-status', [PaymentController::class, 'check'])->name('orders.check');
 });
 
 

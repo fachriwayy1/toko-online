@@ -31,7 +31,7 @@
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div>
             <x-input-label for="price" value="Harga (Rp)" />
-            <x-text-input id="price" name="price" type="number" min="0" step="0.01" class="mt-1 block w-full"
+            <x-text-input id="price" name="price" type="number" min="0" step="1" class="mt-1 block w-full"
                           :value="old('price', $product->price ?? '')" required />
             <x-input-error :messages="$errors->get('price')" class="mt-2" />
         </div>
