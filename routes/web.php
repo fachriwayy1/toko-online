@@ -5,13 +5,19 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\CatalogController;
+use App\Http\Controllers\CartController;
 
 
 
 Route::get('/', [CatalogController::class, 'index'])->name('catalog.index');
 Route::get('/produk/{product}', [CatalogController::class, 'show'])->name('catalog.show');
 
-
+Route::middleware(['auth', 'role:pelanggan'])->group(function () {
+    Route::get('/keranjang', [CartController::class, 'index'])->name('cart.index');
+    Route::post('/keranjang/{product}', [CartController::class, 'store'])->name('cart.store');
+    Route::patch('/keranjang/item/{item}', [CartController::class, 'update'])->name('cart.update');
+    Route::delete('/keranjang/item/{item}', [CartController::class, 'destroy'])->name('cart.destroy');
+});
 
 Route::get('/dashboard', function () {
     return view('dashboard');

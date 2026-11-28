@@ -18,6 +18,15 @@
                     @if (auth()->user()->isAdmin())
                         <a href="{{ route('admin.dashboard') }}" class="text-gray-600 hover:text-gray-900">Panel Admin</a>
                     @else
+                        @php
+                            $cartCount = auth()->user()->cart?->items()->sum('quantity') ?? 0;
+                        @endphp
+                        <a href="{{ route('cart.index') }}" class="text-gray-600 hover:text-gray-900">
+                            Keranjang
+                            @if ($cartCount > 0)
+                                <span class="ml-1 px-1.5 py-0.5 text-xs rounded-full bg-indigo-600 text-white">{{ $cartCount }}</span>
+                            @endif
+                        </a>
                         <a href="{{ route('dashboard') }}" class="text-gray-600 hover:text-gray-900">Akun Saya</a>
                     @endif
                     <form method="POST" action="{{ route('logout') }}">

@@ -2,6 +2,13 @@
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <a href="{{ route('catalog.index') }}" class="text-sm text-gray-600 hover:underline">&larr; Kembali ke katalog</a>
 
+        @if (session('success'))
+            <div class="mt-4 p-3 rounded bg-green-100 text-green-800">{{ session('success') }}</div>
+        @endif
+        @if (session('error'))
+            <div class="mt-4 p-3 rounded bg-red-100 text-red-800">{{ session('error') }}</div>
+        @endif
+
         <div class="mt-4 bg-white rounded-lg shadow-sm p-6 grid grid-cols-1 md:grid-cols-2 gap-8">
             <div>
                 @if ($product->image)
@@ -28,6 +35,32 @@
                 @if ($product->description)
                     <div class="mt-4 text-gray-700">{!! nl2br(e($product->description)) !!}</div>
                 @endif
+
+                <div class="mt-6">
+                    @guest
+                        <a href="{{ route('login') }}"
+                           class="inline-block px-4 py-2 bg-gray-800 text-white rounded-md hover:bg-gray-700">
+                            Masuk untuk membeli
+                        </a>
+                    @endguest
+
+                    @auth
+                        @if (auth()->user()->isAdmin())
+                            <p class="text-sm text-gray-500">Akun admin tidak dapat berbelanja.</p>
+                        @elseif ($product->stock > 0)
+                            <form method="POST" action="{{ route('cart.store', $product) }}" class="flex items-center gap-3">
+                                @csrf
+                                <input type="number" name="quantity" value="1" min="1"
+                                       class="w-24 border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                                <button type="submit"
+                                        class="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-500">
+                                    Tambah ke Keranjang
+                                </button>
+                            </form>
+                            <x-input-error :messages="$errors->get('quantity')" class="mt-2" />
+                        @endif
+                    @endauth
+                </div>
             </div>
         </div>
 
@@ -44,4 +77,4 @@
             </div>
         @endif
     </div>
-</x-shop-layout>
+</x-shop-layout>    
