@@ -9,6 +9,7 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\MidtransNotificationController;
 
 
 
@@ -44,5 +45,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::resource('categories', CategoryController::class)->except('show');
     Route::resource('products', ProductController::class)->except('show');
 });
+
+Route::post('/midtrans/notification', MidtransNotificationController::class)->name('midtrans.notification');
 
 require __DIR__.'/auth.php';
