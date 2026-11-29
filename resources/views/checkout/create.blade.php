@@ -7,6 +7,9 @@
                 <h2 class="font-semibold mb-4">Alamat pengiriman</h2>
                 <form method="POST" action="{{ route('checkout.store') }}">
                     @csrf
+                        @if ($direct)
+                        <input type="hidden" name="langsung" value="1">
+                        @endif
                     <textarea name="shipping_address" rows="4"
                               placeholder="Nama penerima, alamat lengkap, kota, kode pos, nomor telepon"
                               class="block w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500">{{ old('shipping_address') }}</textarea>
@@ -14,7 +17,10 @@
 
                     <div class="mt-6 flex items-center gap-3">
                         <x-primary-button>Buat Pesanan</x-primary-button>
-                        <a href="{{ route('cart.index') }}" class="text-sm text-gray-600 underline">Kembali ke keranjang</a>
+                        <a href="{{ $direct ? route('catalog.show', $items->first()->product) : route('cart.index') }}"
+                            class="text-sm text-gray-600 underline">
+                            {{ $direct ? 'Kembali ke produk' : 'Kembali ke keranjang' }}
+                        </a>
                     </div>
                 </form>
             </div>

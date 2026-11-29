@@ -1,5 +1,12 @@
 <x-shop-layout title="Keranjang Belanja">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <a href="{{ route('catalog.index') }}"
+            class="mb-3 inline-flex items-center gap-1 text-sm font-medium text-brand-700 hover:underline">
+                <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M12.7 5.3a1 1 0 0 1 0 1.4L9.4 10l3.3 3.3a1 1 0 0 1-1.4 1.4l-4-4a1 1 0 0 1 0-1.4l4-4a1 1 0 0 1 1.4 0Z" clip-rule="evenodd" />
+                </svg>
+                Lanjut belanja
+        </a>
         <h1 class="text-2xl font-bold mb-6">Keranjang Belanja</h1>
 
         @if (session('success'))

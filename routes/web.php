@@ -24,10 +24,12 @@ Route::middleware(['auth', 'role:pelanggan'])->group(function () {
     Route::delete('/keranjang/item/{item}', [CartController::class, 'destroy'])->name('cart.destroy');
     Route::get('/checkout', [CheckoutController::class, 'create'])->name('checkout.create');
     Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
+    Route::post('/beli-sekarang/{product}', [CheckoutController::class, 'buyNow'])->name('checkout.buy-now');
     Route::get('/pesanan', [OrderController::class, 'index'])->name('orders.index');
     Route::get('/pesanan/{order}', [OrderController::class, 'show'])->name('orders.show');
     Route::post('/pesanan/{order}/bayar', [PaymentController::class, 'token'])->name('orders.pay');
     Route::post('/pesanan/{order}/cek-status', [PaymentController::class, 'check'])->name('orders.check');
+    
 });
 
 

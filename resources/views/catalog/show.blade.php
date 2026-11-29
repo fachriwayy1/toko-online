@@ -48,12 +48,16 @@
                         @if (auth()->user()->isAdmin())
                             <p class="text-sm text-gray-500">Akun admin tidak dapat berbelanja.</p>
                         @elseif ($product->stock > 0)
-                            <form method="POST" action="{{ route('cart.store', $product) }}" class="flex items-center gap-3">
+                            <form method="POST" action="{{ route('cart.store', $product) }}" class="flex flex-wrap items-center gap-3">
                                 @csrf
                                 <input type="number" name="quantity" value="1" min="1"
-                                       class="w-24 border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                                        class="w-24 rounded-lg border-neutral-300 shadow-sm focus:border-brand-600 focus:ring-1 focus:ring-brand-600">
+                                <button type="submit" formaction="{{ route('checkout.buy-now', $product) }}"
+                                        class="rounded-lg bg-brand-600 px-5 py-2 text-sm font-semibold text-white hover:bg-brand-700">
+                                    Beli Sekarang
+                                </button>
                                 <button type="submit"
-                                        class="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-500">
+                                        class="rounded-lg border border-brand-600 px-5 py-2 text-sm font-semibold text-brand-700 hover:bg-brand-50">
                                     Tambah ke Keranjang
                                 </button>
                             </form>
