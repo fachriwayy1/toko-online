@@ -8,6 +8,7 @@ use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 class CheckoutController extends Controller
 {
@@ -83,9 +84,46 @@ class CheckoutController extends Controller
 
     public function store(Request $request)
     {
-        $data = $request->validate([
-            'shipping_address' => ['required', 'string', 'min:10', 'max:500'],
+        // Rapikan nomor telepon: buang spasi dan tanda hubung
+        $request->merge([
+            'recipient_phone' => preg_replace('/[\s\-]/', '', (string) $request->input('recipient_phone')),
         ]);
+
+        $data = $request->validate([
+            'recipient_name'  => ['required', 'string', 'max:100'],
+            'recipient_phone' => ['required', 'regex:/^(\+62|62|0)8[0-9]{8,11}$/'],
+            'province'        => ['required', Rule::in(config('provinces'))],
+            'city'            => ['required', 'string', 'max:100'],
+            'district'        => ['required', 'string', 'max:100'],
+            'postal_code'     => ['required', 'digits:5'],
+            'address_detail'  => ['required', 'string', 'min:5', 'max:255'],
+            'address_note'    => ['nullable', 'string', 'max:150'],
+        ], [
+            'required' => ':attribute wajib diisi.',
+            'max'      => ':attribute terlalu panjang.',
+            'min'      => ':attribute terlalu pendek.',
+            'digits'   => ':attribute harus 5 digit angka.',
+            'regex'    => 'Nomor telepon tidak valid. Contoh: 081234567890.',
+            'in'       => 'Pilih provinsi dari daftar.',
+        ], [
+            'recipient_name'  => 'Nama penerima',
+            'recipient_phone' => 'Nomor telepon',
+            'province'        => 'Provinsi',
+            'city'            => 'Kota atau kabupaten',
+            'district'        => 'Kecamatan',
+            'postal_code'     => 'Kode pos',
+            'address_detail'  => 'Alamat lengkap',
+            'address_note'    => 'Catatan',
+        ]);
+
+        // Gabungkan menjadi satu teks alamat yang disimpan di pesanan
+        $data['shipping_address'] = implode("\n", array_filter([
+            $data['recipient_name'].' ('.$data['recipient_phone'].')',
+            $data['address_detail'],
+            'Kec. '.$data['district'].', '.$data['city'],
+            $data['province'].' '.$data['postal_code'],
+            ! empty($data['address_note']) ? 'Catatan: '.$data['address_note'] : null,
+        ]));
 
         $user = $request->user();
         $direct = $request->boolean('langsung');
