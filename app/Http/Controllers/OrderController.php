@@ -9,7 +9,12 @@ class OrderController extends Controller
 {
     public function index(Request $request)
     {
-        $orders = $request->user()->orders()->withCount('items')->latest()->paginate(10);
+        $orders = $request->user()
+            ->orders()
+            ->with('items.product')
+            ->withCount('items')
+            ->latest()
+            ->paginate(10);
 
         return view('orders.index', compact('orders'));
     }
@@ -18,7 +23,7 @@ class OrderController extends Controller
     {
         abort_unless((int) $order->user_id === (int) $request->user()->id, 403);
 
-        $order->load('items');
+        $order->load('items.product');
 
         return view('orders.show', compact('order'));
     }
