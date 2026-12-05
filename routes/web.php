@@ -33,8 +33,10 @@ Route::middleware(['auth', 'role:pelanggan'])->group(function () {
 });
 
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
+Route::get('/dashboard', function (\Illuminate\Http\Request $request) {
+    return $request->user()->isAdmin()
+        ? redirect()->route('admin.dashboard')
+        : redirect()->route('catalog.index');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {

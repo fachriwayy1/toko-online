@@ -1,17 +1,13 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">Ubah Produk</h2>
+        <h1 class="text-xl font-bold tracking-tight">Ubah produk</h1>
     </x-slot>
 
-    <div class="py-12">
-        <div class="max-w-2xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white shadow-sm sm:rounded-lg p-6">
-                <form method="POST" action="{{ route('admin.products.update', $product) }}" enctype="multipart/form-data">
-                    @csrf
-                    @method('PUT')
-                    @include('admin.products._form')
-                </form>
-            </div>
-        </div>
+    <div class="mt-4 max-w-2xl rounded-lg border border-neutral-200 bg-white p-5 sm:p-6">
+        <form method="POST" action="{{ route('admin.products.update', $product) }}" enctype="multipart/form-data">
+            @csrf
+            @method('PUT')
+            @include('admin.products._form')
+        </form>
     </div>
 </x-app-layout>

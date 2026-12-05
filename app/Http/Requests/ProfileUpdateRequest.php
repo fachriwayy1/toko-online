@@ -24,6 +24,7 @@ class ProfileUpdateRequest extends FormRequest
                 'lowercase',
                 'email',
                 'max:255',
+                'phone' => ['nullable', 'regex:/^(\+62|62|0)8[0-9]{8,11}$/'],
                 Rule::unique(User::class)->ignore($this->user()->id),
             ],
         ];

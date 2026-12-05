@@ -1,0 +1,2 @@
+{{-- Logo toko. Untuk mengganti logo, timpa file public/images/logo.svg (atau ubah nama file di bawah) --}}
+<img src="{{ asset('images/logo.svg') }}" alt="" width="36" height="36" {{ $attributes->merge(['class' => 'h-9 w-9']) }}>

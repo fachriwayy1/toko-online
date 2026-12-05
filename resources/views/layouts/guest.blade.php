@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ config('app.name', 'Toko Online') }}</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +23,7 @@
 
     <div class="flex min-h-screen flex-col items-center justify-center px-4 py-10">
         <a href="{{ route('catalog.index') }}" class="flex items-center gap-2" aria-label="{{ $appName }}, ke beranda">
-            <span class="flex h-9 w-9 items-center justify-center rounded-md bg-brand-600 text-lg font-bold text-white">{{ $appInitial }}</span>
+            <x-brand-mark class="h-9 w-9" />
             <span class="text-xl font-bold tracking-tight">{{ $appName }}</span>
         </a>
 
