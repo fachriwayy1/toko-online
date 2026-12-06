@@ -59,4 +59,6 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 
 Route::post('/midtrans/notification', MidtransNotificationController::class)->name('midtrans.notification');
 
+
+
 require __DIR__.'/auth.php';

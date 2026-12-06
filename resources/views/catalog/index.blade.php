@@ -63,7 +63,7 @@
                 <a href="{{ route('catalog.show', $product) }}"
                    class="group flex flex-col overflow-hidden rounded-lg border border-neutral-200 bg-white transition-colors hover:border-neutral-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600">
 
-                    <div class="relative aspect-square bg-neutral-100">
+                    <div class="relative aspect-[3/4] bg-neutral-100">
                         @if ($product->image)
                             <img src="{{ asset('storage/'.$product->image) }}" alt="{{ $product->name }}" loading="lazy"
                                  class="h-full w-full object-cover {{ $soldOut ? 'opacity-50' : '' }}">

@@ -37,7 +37,7 @@
             {{-- Foto --}}
             <div class="lg:col-span-5">
                 <div class="overflow-hidden rounded-lg border border-neutral-200 bg-white">
-                    <div class="relative aspect-square bg-neutral-100">
+                    <div class="relative aspect-[3/4] bg-neutral-100">
                         @if ($product->image)
                             <img src="{{ asset('storage/'.$product->image) }}" alt="{{ $product->name }}"
                                  class="h-full w-full object-cover {{ $soldOut ? 'opacity-50' : '' }}">
@@ -140,7 +140,7 @@
                     @foreach ($related as $item)
                         <a href="{{ route('catalog.show', $item) }}"
                            class="flex flex-col overflow-hidden rounded-lg border border-neutral-200 bg-white transition-colors hover:border-neutral-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600">
-                            <div class="aspect-square bg-neutral-100">
+                            <div class="aspect-[3/4] bg-neutral-100">
                                 @if ($item->image)
                                     <img src="{{ asset('storage/'.$item->image) }}" alt="{{ $item->name }}" loading="lazy"
                                          class="h-full w-full object-cover">

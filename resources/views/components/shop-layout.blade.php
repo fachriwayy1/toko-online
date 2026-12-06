@@ -152,7 +152,7 @@
             <div>
                 <p class="text-base font-bold">{{ $appName }}</p>
                 <p class="mt-2 max-w-xs text-sm text-neutral-600">
-                    Alat tulis, elektronik, dan perlengkapan rumah dalam satu tempat.
+                    Buku bacaan, buku pelajaran, dan alat tulis untuk menemani belajarmu.
                 </p>
             </div>
 
